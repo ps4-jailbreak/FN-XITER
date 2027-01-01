@@ -1,0 +1,22 @@
+workflows:
+  ios-unsigned:
+    name: FN XITER unsigned IPA
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate
+      - name: Build and package
+        script: |
+          set -e
+          xcodebuild -project FNXITER.xcodeproj -scheme FNXITER -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedData build CODE_SIGNING_ALLOWED=NO build
+          mkdir -p output/Payload
+          cp -R build/Build/Products/Release-iphoneos/FNXITER.app output/Payload/
+          cd output
+          zip -qr FN-XITER.ipa Payload
+          shasum -a 256 FN-XITER.ipa > FN-XITER.sha256
+    artifacts:
+      - output/FN-XITER.ipa
+      - output/FN-XITER.sha256
