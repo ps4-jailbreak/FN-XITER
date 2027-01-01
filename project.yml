@@ -1,0 +1,17 @@
+name: FNXITER
+options:
+  deploymentTarget:
+    iOS: '16.0'
+targets:
+  FNXITER:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fnxiter.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: FN XITER
+        INFOPLIST_KEY_NSFaceIDUsageDescription: Unlock your training application.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: '5.0'
