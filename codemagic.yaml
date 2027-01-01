@@ -17,6 +17,8 @@ workflows:
           cd output
           zip -qr FN-XITER.ipa Payload
           shasum -a 256 FN-XITER.ipa > FN-XITER.sha256
+          zip -q FN-XITER-download.zip FN-XITER.ipa FN-XITER.sha256
     artifacts:
+      - output/FN-XITER-download.zip
       - output/FN-XITER.ipa
       - output/FN-XITER.sha256
