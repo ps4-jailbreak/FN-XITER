@@ -11,7 +11,7 @@ workflows:
       - name: Build and package
         script: |
           set -e
-          xcodebuild -project FNXITER.xcodeproj -scheme FNXITER -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedData build CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project FNXITER.xcodeproj -scheme FNXITER -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           mkdir -p output/Payload
           cp -R build/Build/Products/Release-iphoneos/FNXITER.app output/Payload/
           cd output
